@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 DB = Path(os.environ.get('COGNIFLOW_DB', str(ROOT / 'data' / 'research.sqlite3')))
-STATIC = {'/assets/prototype-today.jpg':('assets/prototype-today.jpg','image/jpeg'), '/assets/prototype-focus.jpg':('assets/prototype-focus.jpg','image/jpeg'), '/assets/prototype-checkin.jpg':('assets/prototype-checkin.jpg','image/jpeg'), '/assets/Barlow-Bold.ttf':('assets/Barlow-Bold.ttf','font/ttf'), '/assets/Barlow-Regular.ttf':('assets/Barlow-Regular.ttf','font/ttf'), '/assets/Barlow-OFL.txt':('assets/Barlow-OFL.txt','text/plain'), '/config.js':('config.js','text/javascript'), '/':('index.html','text/html'), '/index.html':('index.html','text/html'), '/privacy.html':('privacy.html','text/html'), '/styles.css':('styles.css','text/css'), '/app.js':('app.js','text/javascript'), '/mark.svg':('mark.svg','image/svg+xml')}
+STATIC = {'/study-check.html':('study-check.html','text/html'), '/assets/prototype-today.jpg':('assets/prototype-today.jpg','image/jpeg'), '/assets/prototype-focus.jpg':('assets/prototype-focus.jpg','image/jpeg'), '/assets/prototype-checkin.jpg':('assets/prototype-checkin.jpg','image/jpeg'), '/assets/Barlow-Bold.ttf':('assets/Barlow-Bold.ttf','font/ttf'), '/assets/Barlow-Regular.ttf':('assets/Barlow-Regular.ttf','font/ttf'), '/assets/Barlow-OFL.txt':('assets/Barlow-OFL.txt','text/plain'), '/config.js':('config.js','text/javascript'), '/':('index.html','text/html'), '/index.html':('index.html','text/html'), '/privacy.html':('privacy.html','text/html'), '/styles.css':('styles.css','text/css'), '/app.js':('app.js','text/javascript'), '/mark.svg':('mark.svg','image/svg+xml')}
 def connect():
     DB.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DB, timeout=10)
@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         if config:
             api = urlsplit(config.group(1))
             if api.scheme == 'https' and re.fullmatch(r'[a-zA-Z0-9.:-]+', api.netloc): api_origin = ' https://' + api.netloc
-        inline_scripts = re.findall(r'<script>(.*?)</script>', (ROOT/'index.html').read_text(encoding='utf-8'), re.S)
+        inline_scripts = [script for name in ('index.html','study-check.html') if (ROOT/name).exists() for script in re.findall(r'<script>(.*?)</script>', (ROOT/name).read_text(encoding='utf-8'), re.S)]
         script_hashes = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() + "'" for script in inline_scripts)
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' " + script_hashes + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" + api_origin + "; frame-src 'none'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         self.send_header('Cache-Control','no-store')
