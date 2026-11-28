@@ -1,5 +1,5 @@
 """Cogniflow local research page. Python 3.10+, standard library only."""
-import argparse, csv, hashlib, json, os, re, secrets, sqlite3, threading, time
+import argparse, base64, csv, hashlib, json, os, re, secrets, sqlite3, threading, time
 from collections import defaultdict
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,7 +31,9 @@ class Handler(BaseHTTPRequestHandler):
         if config:
             api = urlsplit(config.group(1))
             if api.scheme == 'https' and re.fullmatch(r'[a-zA-Z0-9.:-]+', api.netloc): api_origin = ' https://' + api.netloc
-        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'" + api_origin + "; frame-src 'none'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        inline_scripts = re.findall(r'<script>(.*?)</script>', (ROOT/'index.html').read_text(encoding='utf-8'), re.S)
+        script_hashes = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() + "'" for script in inline_scripts)
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' " + script_hashes + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" + api_origin + "; frame-src 'none'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         self.send_header('Cache-Control','no-store')
     def reply(self,code,data):
         payload=json.dumps(data).encode();self.send_response(code);self.headers_common();self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
