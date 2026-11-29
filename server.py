@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
             if api.scheme == 'https' and re.fullmatch(r'[a-zA-Z0-9.:-]+', api.netloc): api_origin = ' https://' + api.netloc
         inline_scripts = [script for name in ('index.html','study-check.html') if (ROOT/name).exists() for script in re.findall(r'<script>(.*?)</script>', (ROOT/name).read_text(encoding='utf-8'), re.S)]
         script_hashes = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() + "'" for script in inline_scripts)
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' " + script_hashes + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" + api_origin + "; frame-src 'none'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' " + script_hashes + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com" + api_origin + "; frame-src 'none'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         self.send_header('Cache-Control','no-store')
     def reply(self,code,data):
         payload=json.dumps(data).encode();self.send_response(code);self.headers_common();self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)

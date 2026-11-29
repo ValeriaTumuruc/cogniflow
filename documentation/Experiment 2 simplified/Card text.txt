@@ -1,0 +1,20 @@
+TEST CARD
+We believe that
+At least 3 of 10 higher-education students aged 18+ will voluntarily click “Get early access” after browsing our landing page (V2a).
+To verify that we will
+Let 10 eligible students scan the flyer QR code and browse without prompts. Observe clicks, then ask the four questions and invite them to the Google survey. Email signup through Web3Forms is optional.
+And measure
+Record early-access clickers / 10 and correct explanations / 10. Separately count valid Google survey responses and unique genuine signup emails. Exclude duplicates and all team tests.
+We are right if
+V2a is supported if at least 3 of 10 click without prompting. Our separate clarity target is 7 of 10 correct explanations. With fewer than 10, report the test as incomplete. Clicks are not signups.
+
+LEARNING CARD RESULTS PENDING
+We believed that
+At least 3 of 10 higher-education students aged 18+ will voluntarily click “Get early access” after browsing our landing page (V2a).
+We observed
+Setup only: the Google survey is linked and Web3Forms accepted a marked team test. The live signup update still needs uploading. Student results and flyer distribution remain pending.
+From that we learned that
+No conclusion on student interest yet. Technical acceptance is not customer evidence. V2a and the separate clarity target still need the 10-student test; original V2 remains untested.
+Therefore we will
+Publish the signup and privacy update and check survey access. Run the 10-student test, then invite survey feedback. Record genuine signups separately and fill in actual findings afterwards.
+Evidence quality: pending the observed test.

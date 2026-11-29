@@ -1,0 +1,7 @@
+Cogniflow email signup
+Recipient: albecici@gmail.com
+Service: Web3Forms. The public form access key is embedded in index.html; never put the Gmail password in website files.
+Upload index.html and privacy.html, then run the existing Pages workflow. server.py is for local preview only.
+Count unique genuine signup emails manually, excluding duplicates, obvious spam and every team test. Web3Forms acceptance confirms API processing, not inbox receipt or email ownership.
+Check inbox and spam. Delete test messages after identifying them as tests. Keep real signups private; never commit mailbox exports to GitHub.
+No automatic visitor analytics is connected. The Google survey stays separate.
